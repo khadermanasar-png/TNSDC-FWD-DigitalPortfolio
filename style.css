@@ -1,0 +1,237 @@
+:root {
+
+  --bg-light: #f5f6fa;
+
+  --bg-dark: #1e1e2f;
+
+  --text-light: #222;
+
+  --text-dark: #f5f6fa;
+
+  --primary: #3b82f6;
+
+}
+
+body {
+
+  font-family: 'Roboto', sans-serif;
+
+  background: var(--bg-light);
+
+  color: var(--text-light);
+
+  transition: background 0.3s, color 0.3s;
+
+}
+
+body.dark-mode {
+
+  background: var(--bg-dark);
+
+  color: var(--text-dark);
+
+}
+
+.header-container {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  padding: 20px 0;
+
+}
+
+.header-controls {
+
+  display: flex;
+
+  gap: 15px;
+
+  margin-top: 10px;
+
+}
+
+nav ul {
+
+  display: flex;
+
+  gap: 12px;
+
+  list-style: none;
+
+  padding: 0;
+
+}
+
+nav button {
+
+  background: none;
+
+  border: none;
+
+  font-size: 1em;
+
+  cursor: pointer;
+
+  padding: 8px 16px;
+
+}
+
+nav .active {
+
+  background: var(--primary);
+
+  color: #fff;
+
+  border-radius: 5px;
+
+}
+
+.gallery {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+  gap: 20px;
+
+  padding: 40px 10vw;
+
+}
+
+.gallery-item {
+
+  position: relative;
+
+  cursor: pointer;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+
+}
+
+.gallery-item img {
+
+  width: 100%;
+
+  display: block;
+
+  transition: transform 0.2s;
+
+}
+
+.gallery-item:hover img {
+
+  transform: scale(1.08);
+
+}
+
+.overlay {
+
+  position: absolute;
+
+  bottom: 0;
+
+  background: rgba(59, 130, 246, 0.7);
+
+  width: 100%;
+
+  color: #fff;
+
+  padding: 15px;
+
+  opacity: 0;
+
+  transition: opacity 0.2s;
+
+}
+
+.gallery-item:hover .overlay {
+
+  opacity: 1;
+
+}
+
+.lightbox {
+
+  display: none;
+
+  position: fixed;
+
+  top: 0; left: 0; width: 100vw; height: 100vh;
+
+  background: rgba(30,30,47,0.9);
+
+  justify-content: center; align-items: center;
+
+  z-index: 999;
+
+}
+
+.lightbox.show {
+
+  display: flex;
+
+}
+
+.lightbox-content {
+
+  background: var(--bg-light);
+
+  padding: 25px;
+
+  border-radius: 10px;
+
+  text-align: center;
+
+}
+
+.lightbox-content img {
+
+  max-width: 400px;
+
+  border-radius: 10px;
+
+  margin-bottom: 15px;
+
+}
+
+.close {
+
+  position: absolute;
+
+  top: 40px; right: 40px;
+
+  font-size: 2em;
+
+  cursor: pointer;
+
+  color: #fff;
+
+}
+
+body.dark-mode .lightbox-content {
+
+  background: var(--bg-dark);
+
+  color: var(--text-dark);
+
+}
+
+@media (max-width: 600px) {
+
+  .gallery {
+
+    grid-template-columns: 1fr;
+
+    padding: 20px 2vw;
+
+  }
+
+}
